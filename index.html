@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!--la bottom-bar-->
+   <nav class="bottombar">
+    <a href="#accueil">Accueil</a>
+    <a href="#entrainement">Entraînement</a>
+    <a href="#stats">Stats</a>
+    <a href="#profil">Profil</a>
+   </nav>
+
+   <!--tab Acceuil-->
+   <div class="tab-content" id="accueil">
+    <h1 class="welcome">Bonjour, Arman</h1>
+    <p class="date" id="date-du-jour"></p>
+    <div class="box-acceuil">
+        <h5 class="seance-dujour">SÉANCE DU JOUR</h5>
+        <div class="AU-PROGRAMME">
+          <h6 class="au-programme">AU PROGRAMME</h6>
+        </div>
+        <h1 class="seance-jour" id="seance-du-jour"></h1>
+        <p class="temps-seance" id="temps-seance"></p>
+            <div class="btn-start">
+                <a href="#seance" onclick="lancerSeance()" class="start"><h4>Démmarer la séance                            →</h4></a>
+    </div>
+   </div>
+   
+    <div class="box-streak">
+      <img src="streak.png" class="streak">
+      <p class="streak-label">Streak</p>
+      <h3 id="streak-text" class="streak-text">5 jours</h3>
+      <p class="streak-description">Continue comme ça!</p>
+     <h2 class="streak-arrow">→</h2>
+   </div>
+   <div class="trait"></div>
+   <h3 class="last-label">Dernière séance</h3>
+   <div class="box-last">
+    <h5 class="last-minute">45'</h5>
+   </div>
+   <h5 class="last-seance" id="last-seance"></h5>
+   <p class="last-seance-description" id="last-seance-description"></p>
+   </div>
+   
+
+   <!--tab entrainement-->
+    <div class="tab-content" id="entrainement">
+    <h1>Coming soon</h1>
+   </div>
+
+    <!--tab stats-->
+      <div class="tab-content" id="stats">
+    <h1>Coming soon</h1>
+   </div>
+
+    <!--tab profile-->
+      <div class="tab-content" id="profil">
+    <h1>Coming soon</h1>
+   </div>
+
+   <!--la-seance -->
+      <div class="tab-content" id="seance">
+    <h1 class="seance-text">Séance</h1>
+    <h2 style="text-align: center; color: rgb(83, 83, 83);"id="seance-du-jour2"></h2>
+    <a href="#accueil" onclick="quitterSeance()" class="back-button"><h2>←</h2></a>
+   
+    <h2 id="nom-exo">Titre</h2>
+    <p id="reps-exo">Infos</p>
+    <img id="img-exo" src="" alt="Exercice">
+    
+    <a class="next-ex" onclick="exerciceSuivant()"><h4 style="position: relative; left: 30px;">Exercice Suivant                                     →</h4></a>
+
+  </div>
+
+
+   <script src="script.js"></script>
+</body>
+</html>
