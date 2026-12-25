@@ -203,3 +203,50 @@ function activerNotifications() {
         }
     });
 }
+
+function telechargerICS() {
+    // 18h00 en heure locale Europe/Paris (prochains lundis, mardis, jeudis, vendredis)
+    const evenements = [
+        { uid: "athly-mo@local", start: "20261228T180000", day: "MO", titre: "Athly — Haut du corps A", desc: "45min · 6 exercices" },
+        { uid: "athly-tu@local", start: "20261229T180000", day: "TU", titre: "Athly — Bas du corps A", desc: "45min · 5 exercices" },
+        { uid: "athly-th@local", start: "20261231T180000", day: "TH", titre: "Athly — Haut du corps B", desc: "45min · 6 exercices" },
+        { uid: "athly-fr@local", start: "20270101T180000", day: "FR", titre: "Athly — Bas du corps B", desc: "45min · 4 exercices" }
+    ];
+
+    const blocs = evenements.map(ev => [
+        "BEGIN:VEVENT",
+        `UID:${ev.uid}`,
+        "DTSTAMP:20261225T170000Z",
+        `DTSTART;TZID=Europe/Paris:${ev.start}`,
+        "DURATION:PT45M",
+        `RRULE:FREQ=WEEKLY;BYDAY=${ev.day}`,
+        `SUMMARY:${ev.titre}`,
+        `DESCRIPTION:${ev.desc}`,
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Rappel séance Athly",
+        "TRIGGER:-PT10M",
+        "END:VALARM",
+        "END:VEVENT"
+    ].join("\r\n")).join("\r\n");
+
+    const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Athly//Workout//FR",
+        blocs,
+        "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "athly-seances.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    URL.revokeObjectURL(url);
+}
