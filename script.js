@@ -184,3 +184,22 @@ if (derniereDate) {
 
 // On affiche le streak direct sur la page d'accueil
 document.getElementById('streak-text').innerText = streak + " jours";
+
+function activerNotifications() {
+    if (!("Notification" in window)) {
+        console.log("Notifs non supportées ici.");
+        return;
+    }
+
+    Notification.requestPermission().then(permission => {
+        if (permission === "granted") {
+            console.log("Notifs activées !");
+            new Notification("Athly", {
+                body: "Les rappels sont activés.",
+                icon: "streak.png"
+            });
+        } else {
+            console.log("Notifs refusées.");
+        }
+    });
+}
